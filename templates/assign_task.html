@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    Assign Task
+    <a href="/manager" style="color:white;">Back</a>
+</div>
+
+<div class="content">
+
+    <div class="card">
+        <h3>Create New Task</h3>
+
+        <form method="POST">
+            <label>Task Title</label>
+            <input type="text" name="title" required>
+
+            <label>Description</label>
+            <textarea name="description" required></textarea>
+
+            <label>Assign To</label>
+            <input type="text" name="employee" required>
+
+            <label>Priority</label>
+            <select name="priority">
+                <option value="1">High</option>
+                <option value="2">Medium</option>
+                <option value="3">Low</option>
+            </select>
+
+            <button type="submit">Assign Task</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    Task Overview
+    <a href="/manager" style="color:white;">Back</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<table>
+<tr>
+<th>Title</th>
+<th>Employee</th>
+<th>Priority</th>
+<th>Status</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+<td>{{ task.title }}</td>
+<td>{{ task.assigned_to }}</td>
+
+<td>
+{% if task.priority == 1 %}
+<span class="high">High</span>
+{% elif task.priority == 2 %}
+<span class="medium">Medium</span>
+{% else %}
+<span class="low">Low</span>
+{% endif %}
+</td>
+
+<td>
+{% if task.status == "Pending" %}
+<span class="badge pending">Pending</span>
+{% else %}
+<span class="badge completed">Completed</span>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+</div>
+
+</body>
+</html>

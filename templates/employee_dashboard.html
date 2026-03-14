@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    Employee Workspace
+    <a href="/" style="color:white;">Logout</a>
+</div>
+
+<div class="wrapper">
+
+<div class="sidebar">
+    <a href="/mytasks/{{ name }}">My Tasks</a>
+</div>
+
+<div class="content">
+<div class="card">
+    <h3>Welcome {{ name }}</h3>
+    <p>Track and update your assigned tasks.</p>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

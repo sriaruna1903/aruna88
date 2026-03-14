@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    My Assigned Tasks
+    <a href="/employee/{{ name }}" style="color:white;">Back</a>
+</div>
+
+<div class="content">
+
+<div class="card">
+<table>
+<tr>
+<th>Title</th>
+<th>Description</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+<td>{{ task.title }}</td>
+<td>{{ task.description }}</td>
+
+<td>
+{% if task.priority == 1 %}
+<span class="high">High</span>
+{% elif task.priority == 2 %}
+<span class="medium">Medium</span>
+{% else %}
+<span class="low">Low</span>
+{% endif %}
+</td>
+
+<td>
+{% if task.status == "Pending" %}
+<span class="badge pending">Pending</span>
+{% else %}
+<span class="badge completed">Completed</span>
+{% endif %}
+</td>
+
+<td>
+{% if task.status == "Pending" %}
+<a href="/complete/{{ name }}/{{ task.title }}">
+<button>Complete</button>
+</a>
+{% else %}
+✔
+{% endif %}
+</td>
+
+</tr>
+{% endfor %}
+</table>
+</div>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    Manager Dashboard
+    <a href="/" style="color:white;">Logout</a>
+</div>
+
+<div class="wrapper">
+
+    <div class="sidebar">
+        <a href="/assign">Assign Task</a>
+        <a href="/manage">View All Tasks</a>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h3>Welcome Manager</h3>
+            <p>Manage assignments, monitor progress and oversee employee performance efficiently.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
